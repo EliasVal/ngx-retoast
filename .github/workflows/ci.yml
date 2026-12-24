@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   lint-and-build:
-    name: Lint, Format & Build
+    name: Lint, Format, Test & Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,6 +33,9 @@ jobs:
 
       - name: Check formatting
         run: pnpm format:check
+
+      - name: Run unit tests
+        run: pnpm test --watch=false
 
       - name: Build ngx-retoast
         run: pnpm run build:lib

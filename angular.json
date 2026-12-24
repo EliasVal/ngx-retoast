@@ -31,6 +31,12 @@
             "lintFilePatterns": ["projects/ngx-retoast/**/*.ts", "projects/ngx-retoast/**/*.html"],
             "eslintConfig": "projects/ngx-retoast/eslint.config.js"
           }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ngx-retoast/tsconfig.spec.json"
+          }
         }
       }
     },

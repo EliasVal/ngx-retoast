@@ -26,6 +26,9 @@
       "path": "./projects/ngx-retoast/tsconfig.lib.json"
     },
     {
+      "path": "./projects/ngx-retoast/tsconfig.spec.json"
+    },
+    {
       "path": "./projects/showcase/tsconfig.app.json"
     },
     {
