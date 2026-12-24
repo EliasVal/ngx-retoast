@@ -7,7 +7,7 @@ export const test = testBase.extend({
     if (isChromium) {
       await Promise.all([
         page.coverage.startJSCoverage({ resetOnNavigation: false }),
-        page.coverage.startCSSCoverage({ resetOnNavigation: false })
+        page.coverage.startCSSCoverage({ resetOnNavigation: false }),
       ]);
     }
 
@@ -16,7 +16,7 @@ export const test = testBase.extend({
     if (isChromium) {
       const [jsCoverage, cssCoverage] = await Promise.all([
         page.coverage.stopJSCoverage(),
-        page.coverage.stopCSSCoverage()
+        page.coverage.stopCSSCoverage(),
       ]);
       const coverageData = [...jsCoverage, ...cssCoverage];
       await addCoverageReport(coverageData, test.info());

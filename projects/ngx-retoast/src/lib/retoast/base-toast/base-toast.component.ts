@@ -131,7 +131,7 @@ export class ToastBase<ConfigPayload = unknown> implements OnDestroy {
     this.state.set('active');
 
     this.options.update((options) => ({ ...options, duration: this.originalTimeout() }));
-    
+
     if (this.originalTimeout() > 0) {
       this.timeout = window.setTimeout(() => this.remove(), this.originalTimeout());
       this.hideTime = new Date().getTime() + this.originalTimeout();
@@ -151,10 +151,7 @@ export class ToastBase<ConfigPayload = unknown> implements OnDestroy {
     clearTimeout(this.timeout);
     clearInterval(this.intervalId);
     this.state.set('removed');
-    this.timeout = window.setTimeout(
-      () => this.toastPackage.toastRef.close(),
-      0,
-    );
+    this.timeout = window.setTimeout(() => this.toastPackage.toastRef.close(), 0);
   }
 
   protected tapToast() {

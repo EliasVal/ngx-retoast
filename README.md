@@ -281,6 +281,10 @@ sub.unsubscribe();
 
 If you built a custom toast component, the base class has been updated. You no longer need @angular/animations for custom entry/exit effects, as all list management and animation handling is automatically done via native CSS FLIP animations.
 
+## Contributing
+
+Contributions are welcome! Please read the [Contributing Guide](https://github.com/EliasVal/ngx-retoast/blob/master/CONTRIBUTING.md) and [Code of Conduct](https://github.com/EliasVal/ngx-retoast/blob/master/CODE_OF_CONDUCT.md) before opening an issue or pull request.
+
 ## Previous Works
 
 - [ngx-toastr](https://github.com/scttcper/ngx-toastr): The base for ngx-retoast

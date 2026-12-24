@@ -8,7 +8,7 @@ const filesToCopy = ['README.md', 'LICENSE'];
 filesToCopy.forEach((file) => {
   const source = path.join(__dirname, '..', file);
   const dest = path.join(distPath, file);
-  
+
   try {
     if (fs.existsSync(source)) {
       fs.copyFileSync(source, dest);

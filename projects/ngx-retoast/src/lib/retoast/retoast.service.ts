@@ -43,14 +43,12 @@ export class RetoastService {
 
   private readonly _retoastConfig = inject(TOAST_CONFIG);
   public readonly retoastConfig: GlobalConfig = {
-    ...this._retoastConfig.config,
     ...this._retoastConfig.default,
-    ...(this._retoastConfig.config.iconClasses
-      ? {
-          ...this._retoastConfig.default.iconClasses,
-          ...this._retoastConfig.config.iconClasses,
-        }
-      : {}),
+    ...this._retoastConfig.config,
+    iconClasses: {
+      ...this._retoastConfig.default.iconClasses,
+      ...this._retoastConfig.config?.iconClasses,
+    },
   };
 
   public readonly toasts = signal<ActiveToast<unknown>[]>([]);
@@ -108,8 +106,9 @@ export class RetoastService {
     title?: string,
     override: Partial<IndividualConfig<ConfigPayload>> = {},
   ): ActiveToast<unknown> {
-    const type = this.retoastConfig.iconClasses.success || '';
-    return this._buildNotification(type, message, title, this.applyConfig(override));
+    const config = this.applyConfig(override);
+    const type = config.iconClasses.success || '';
+    return this._buildNotification(type, message, title, config);
   }
 
   /**
@@ -124,8 +123,9 @@ export class RetoastService {
     title?: string,
     override: Partial<IndividualConfig<ConfigPayload>> = {},
   ): ActiveToast<unknown> {
-    const type = this.retoastConfig.iconClasses.error || '';
-    return this._buildNotification(type, message, title, this.applyConfig(override));
+    const config = this.applyConfig(override);
+    const type = config.iconClasses.error || '';
+    return this._buildNotification(type, message, title, config);
   }
 
   /**
@@ -140,8 +140,9 @@ export class RetoastService {
     title?: string,
     override: Partial<IndividualConfig<ConfigPayload>> = {},
   ): ActiveToast<unknown> {
-    const type = this.retoastConfig.iconClasses.info || '';
-    return this._buildNotification(type, message, title, this.applyConfig(override));
+    const config = this.applyConfig(override);
+    const type = config.iconClasses.info || '';
+    return this._buildNotification(type, message, title, config);
   }
 
   /**
@@ -156,8 +157,9 @@ export class RetoastService {
     title?: string,
     override: Partial<IndividualConfig<ConfigPayload>> = {},
   ): ActiveToast<unknown> {
-    const type = this.retoastConfig.iconClasses.warning || '';
-    return this._buildNotification(type, message, title, this.applyConfig(override));
+    const config = this.applyConfig(override);
+    const type = config.iconClasses.warning || '';
+    return this._buildNotification(type, message, title, config);
   }
 
   /**
@@ -190,8 +192,10 @@ export class RetoastService {
     found.toastRef.close();
     this.toasts.update((toasts) => toasts.filter((t) => t.toastId !== toastId));
 
-    if (!this.retoastConfig.maxOpened || this.toasts().length === 0) return;
-    if (this.currentlyActive() >= this.retoastConfig.maxOpened) return;
+    if (this.toasts().length === 0) return;
+    if (this.retoastConfig.maxOpened && this.currentlyActive() >= this.retoastConfig.maxOpened) {
+      return;
+    }
 
     const nextInactive = this.toasts().find((t) => t.toastRef.isInactive());
     if (!nextInactive) return;
@@ -214,13 +218,15 @@ export class RetoastService {
    * @param message The toast message.
    * @returns The duplicate active toast, or null if none.
    */
-  public findDuplicate(title: string | undefined = '', message = ''): ActiveToast<unknown> | null {
-    const { includeTitleInDuplicateCheck } = this.retoastConfig;
-
+  public findDuplicate(
+    title: string | undefined = '',
+    message = '',
+    includeTitle = this.retoastConfig.includeTitleInDuplicateCheck,
+  ): ActiveToast<unknown> | null {
     for (const toast of this.toasts()) {
-      const hasDuplicateTitle = includeTitleInDuplicateCheck && toast.title === title;
+      const hasDuplicateTitle = includeTitle && toast.title === title;
 
-      if ((!includeTitleInDuplicateCheck || hasDuplicateTitle) && toast.message === message) {
+      if ((!includeTitle || hasDuplicateTitle) && toast.message === message) {
         return toast;
       }
     }
@@ -326,12 +332,12 @@ export class RetoastService {
     message: string | undefined,
     config: GlobalConfig,
   ): ActiveToast<unknown> | null {
-    const duplicate = this.findDuplicate(title, message);
+    const duplicate = this.findDuplicate(title, message, config.includeTitleInDuplicateCheck);
 
     if (duplicate) {
       duplicate.toastRef.onDuplicate(
-        this.retoastConfig.resetDurationOnDuplicate && config.duration > 0,
-        this.retoastConfig.countDuplicates,
+        config.resetDurationOnDuplicate && config.duration > 0,
+        config.countDuplicates,
       );
 
       return duplicate;
@@ -342,13 +348,14 @@ export class RetoastService {
 
   /**
    * Checks if the maximum opened toasts limit has been reached, optionally clearing the oldest one.
+   * @param config The global configuration.
    * @returns True if the new toast should be kept inactive in the queue, false otherwise.
    */
-  private _checkMaxOpened(): boolean {
-    if (!this.retoastConfig.maxOpened) return false;
+  private _checkMaxOpened(config: GlobalConfig): boolean {
+    if (!config.maxOpened) return false;
 
-    if (this.currentlyActive() >= this.retoastConfig.maxOpened) {
-      if (this.retoastConfig.autoDismiss) {
+    if (this.currentlyActive() >= config.maxOpened) {
+      if (config.autoDismiss) {
         this.clearToast(this.toasts()[0].toastId);
         return false;
       }
@@ -416,13 +423,13 @@ export class RetoastService {
       throw new Error('toastComponent required');
     }
 
-    if (this.retoastConfig.preventDuplicates) {
+    if (config.preventDuplicates) {
       const duplicate = this._handleDuplicate(title, message, config);
       if (duplicate) return duplicate;
     }
 
     this.previousToastMessage = message;
-    const keepInactive = this._checkMaxOpened();
+    const keepInactive = this._checkMaxOpened(config);
 
     const container = this.getContainerElement(config.positionClass);
     const toastWrapper = this.document.createElement('div');

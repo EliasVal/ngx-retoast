@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Showcase & Demo
+    url: https://eliasval.github.io/ngx-retoast/
+    about: Try out ngx-retoast options and behaviors in the interactive demo.
