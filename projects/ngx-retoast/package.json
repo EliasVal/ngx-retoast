@@ -1,6 +1,6 @@
 {
   "name": "ngx-retoast",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A toast notification library for Angular",
   "keywords": [
     "ngx-retoast",
