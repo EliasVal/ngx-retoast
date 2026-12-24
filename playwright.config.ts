@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import type { V8CoverageEntry } from 'monocart-reporter';
 
 /**
  * Read environment variables from file.
@@ -28,7 +29,7 @@ export default defineConfig({
         name: 'ngx-toastr e2e coverage',
         outputFile: './coverage-reports/index.html',
         coverage: {
-          entryFilter: (file: any) =>
+          entryFilter: (file: V8CoverageEntry) =>
             file.url.includes('main.js') || file.url.includes('ngx-retoast'),
           sourceFilter: (sourcePath: string) =>
             !sourcePath.includes('node_modules') && sourcePath.includes('projects/ngx-retoast'),

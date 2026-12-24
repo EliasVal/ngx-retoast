@@ -14,7 +14,9 @@ export class OptionsComponent {
     // Disable countDuplicates, resetTimeoutOnDuplicate, duplicateTitleCheck if preventDuplicates is false
     disabled(s.countDuplicates, { when: ({ valueOf }) => !valueOf(s.preventDuplicates) });
     disabled(s.resetDurationOnDuplicate, { when: ({ valueOf }) => !valueOf(s.preventDuplicates) });
-    disabled(s.includeTitleInDuplicateCheck, { when: ({ valueOf }) => !valueOf(s.preventDuplicates) });
+    disabled(s.includeTitleInDuplicateCheck, {
+      when: ({ valueOf }) => !valueOf(s.preventDuplicates),
+    });
   });
 
   protected readonly checkboxes = linkedSignal(() => [

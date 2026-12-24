@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a bug or unexpected behavior in ngx-retoast
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Steps or a minimal reproduction (e.g., StackBlitz link or code snippet).
+      placeholder: |
+        1. Configure provideRetoast(...)
+        2. Call retoast.success(...)
+        3. Observe...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+
+  - type: input
+    id: retoast-version
+    attributes:
+      label: ngx-retoast version
+      description: Defaults to the latest release if left unchanged.
+      value: latest
+      placeholder: e.g. 1.0.1
+    validations:
+      required: false
+
+  - type: input
+    id: angular-version
+    attributes:
+      label: Angular version
+      placeholder: e.g. 22.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: user-agent
+    attributes:
+      label: User Agent
+      description: Browser and OS string (e.g., `navigator.userAgent` from browser DevTools).
+      placeholder: e.g. Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ...
+    validations:
+      required: false

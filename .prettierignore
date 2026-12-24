@@ -1,0 +1,10 @@
+dist/
+.angular/
+.agents/
+.playwright/
+.playwright-mcp/
+coverage-reports/
+playwright-report/
+test-results/
+pnpm-lock.yaml
+skills-lock.json

@@ -13,7 +13,7 @@ test.describe('Toast Position Options', () => {
     { value: 'toast-top-full-width', class: 'toast-top-full-width' },
     { value: 'toast-bottom-full-width', class: 'toast-bottom-full-width' },
     { value: 'toast-top-center', class: 'toast-top-center' },
-    { value: 'toast-bottom-center', class: 'toast-bottom-center' }
+    { value: 'toast-bottom-center', class: 'toast-bottom-center' },
   ];
 
   for (const pos of positions) {

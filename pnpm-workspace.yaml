@@ -1,8 +1,8 @@
 allowBuilds:
-  "@parcel/watcher": true
+  '@parcel/watcher': true
   esbuild: true
   lmdb: true
-  "msgpackr-extract": true
+  'msgpackr-extract': true
 
 minimumReleaseAgeExclude:
   - '@playwright/test@1.62.1'

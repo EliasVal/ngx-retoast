@@ -4,18 +4,25 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: 'pages'
   cancel-in-progress: true
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: ci
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -24,18 +31,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup pnpm & Node.js
+        uses: pnpm/setup@v3
         with:
-          node-version: 26
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v3
-        with:
-          version: 11
+          cache: true
+          install: false
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm ci
 
       - name: Build ngx-retoast
         run: pnpm run build:lib

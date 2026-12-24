@@ -7,63 +7,34 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
-  group: "publish"
+  group: 'publish'
   cancel-in-progress: true
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, firefox, webkit]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 26
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v3
-        with:
-          version: 11
-
-      - name: Install dependencies
-        run: pnpm install
-
-      - name: Setup Playwright
-        run: pnpm playwright install --with-deps ${{ matrix.browser }}
-
-      - name: Run Tests
-        run: pnpm e2e --project=${{ matrix.browser }}
+  ci:
+    uses: ./.github/workflows/ci.yml
 
   publish:
-    needs: test
+    needs: ci
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     environment: release
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup pnpm & Node.js
+        uses: pnpm/setup@v3
         with:
-          node-version: 26
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v3
-        with:
-          version: 11
+          cache: true
+          install: false
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm ci
 
       - name: Build ngx-retoast
         run: pnpm run build:lib

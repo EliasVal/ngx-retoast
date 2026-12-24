@@ -17,12 +17,12 @@ test.describe('Basic Toast Functionality', () => {
     await page.selectOption('#toastTypeSelect', 'info');
     await page.click('button:has-text("Show Toast")');
     await expect(page.locator('.ngx-retoast').first()).toHaveClass(/toast-info/);
-    
+
     // Warning
     await page.selectOption('#toastTypeSelect', 'warning');
     await page.click('button:has-text("Show Toast")');
     await expect(page.locator('.ngx-retoast').first()).toHaveClass(/toast-warning/);
-    
+
     // Error
     await page.selectOption('#toastTypeSelect', 'error');
     await page.click('button:has-text("Show Toast")');
@@ -33,7 +33,7 @@ test.describe('Basic Toast Functionality', () => {
     await page.click('button:has-text("Show Toast")');
     await page.click('button:has-text("Show Toast")');
     await expect(page.locator('.ngx-retoast')).toHaveCount(2);
-    
+
     await page.click('button:has-text("Clear Last")');
     await expect(page.locator('.ngx-retoast')).toHaveCount(1);
   });
@@ -42,16 +42,16 @@ test.describe('Basic Toast Functionality', () => {
     await page.click('button:has-text("Show Toast")');
     await page.click('button:has-text("Show Toast")');
     await expect(page.locator('.ngx-retoast')).toHaveCount(2);
-    
+
     await page.click('button:has-text("Clear All Toasts")');
     await expect(page.locator('.ngx-retoast')).toHaveCount(0);
   });
-  
+
   test('should display custom title and message', async ({ page }) => {
     await page.fill('#titleInput', 'Custom Title');
     await page.fill('#messageInput', 'Custom Message');
     await page.click('button:has-text("Show Toast")');
-    
+
     const toast = page.locator('.ngx-retoast').first();
     await expect(toast.locator('.toast-title')).toHaveText('Custom Title');
     await expect(toast.locator('.toast-message')).toHaveText('Custom Message');
